@@ -1,7 +1,7 @@
 .bars {
   width: 100%;
   border-collapse: separate;
-  border-spacing: 0 6px;
+  border-spacing: 0 4px;
 }
 
 tr {
@@ -12,7 +12,8 @@ tr {
   width: 1%;
   padding-right: 12px;
   text-align: left;
-  font: var(--mat-sys-body-medium);
+  font-size: 13px;
+  font-weight: 400;
   white-space: nowrap;
   max-width: 180px;
   overflow: hidden;
@@ -36,7 +37,7 @@ tr {
 
 // The track is the same hue, much lighter: context only, never data.
 .track {
-  height: 16px;
+  height: 8px;
   border-radius: 4px;
   background: var(--mat-sys-surface-container-high);
   overflow: hidden;
@@ -45,7 +46,7 @@ tr {
 .bar {
   height: 100%;
   border-radius: 0 4px 4px 0;
-  background: var(--mat-sys-primary);
+  background: var(--tf-tone, var(--mat-sys-primary));
   transform-origin: left center;
   // Bars grow from the axis one after another when the chart appears; later changes slide.
   animation: tf-grow-x 700ms var(--tf-ease-out) both;
@@ -58,13 +59,14 @@ tr {
 .value {
   padding-left: 12px;
   text-align: right;
-  font: var(--mat-sys-label-large);
+  font-size: 13px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 tr:hover .bar {
-  background: color-mix(in srgb, var(--mat-sys-primary) 75%, var(--mat-sys-tertiary));
+  filter: brightness(1.15);
 }
 
 tr {

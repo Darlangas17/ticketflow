@@ -7,7 +7,7 @@
     </a>
   </header>
 
-  <mat-card appearance="outlined" class="filters animate-in">
+  <div class="filters animate-in">
     <form [formGroup]="filters" class="filter-grid" role="search" aria-label="Filter tickets">
       <mat-form-field class="search" subscriptSizing="dynamic">
         <mat-label>Search</mat-label>
@@ -117,7 +117,7 @@
         </button>
       </div>
     }
-  </mat-card>
+  </div>
 
   <mat-card appearance="outlined" class="results animate-in">
     @if (tickets.loading() && tickets.hasData()) {
@@ -158,7 +158,7 @@
         <ul class="cards" aria-label="Tickets">
           @for (ticket of page.items; track ticket.id) {
             <li class="stagger" [style.--i]="$index">
-              <a class="card-link hover-lift" [routerLink]="['/tickets', ticket.id]">
+              <a class="card-link" [routerLink]="['/tickets', ticket.id]">
                 <div class="card-top">
                   <span class="number">#{{ ticket.id }}</span>
                   <app-priority-badge [priority]="ticket.priority" />

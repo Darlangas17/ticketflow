@@ -1,24 +1,61 @@
 @use '@angular/material' as mat;
 
 // ============================================================================================
-// Theme
-// Material 3 tokens (--mat-sys-*) in light and dark. `theme-type: color-scheme` makes every token
-// follow the CSS `color-scheme` property: "light dark" follows the operating system, and
-// ThemeService forces "light" or "dark" when the user picks one.
+// Theme: a dense, neutral "pro tool" look.
+// Material 3 builds the components; the system tokens below replace its tinted surfaces with
+// neutral ones and a single indigo accent. Every color is a light-dark() pair, so it follows the
+// CSS `color-scheme` property: "light dark" follows the operating system, ThemeService forces
+// "light" or "dark", and the side navigation forces "dark" for itself.
+// Color beyond the accent is reserved for ticket status and priority.
 // ============================================================================================
 html {
   color-scheme: light dark;
   @include mat.theme(
     (
       color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$violet-palette,
+        primary: mat.$violet-palette,
         theme-type: color-scheme,
       ),
-      typography: Roboto,
-      density: 0,
+      typography: (
+        plain-family: 'Inter',
+        brand-family: 'Inter',
+      ),
+      density: -2,
     )
   );
+
+  // ----- Color -----
+  --mat-sys-primary: light-dark(#4f46e5, #a5b4fc);
+  --mat-sys-on-primary: light-dark(#ffffff, #1e1b4b);
+  --mat-sys-primary-container: light-dark(#e8e8fd, #2e2b63);
+  --mat-sys-on-primary-container: light-dark(#312e81, #e0e7ff);
+  --mat-sys-secondary-container: light-dark(#eceef2, #272c37);
+  --mat-sys-on-secondary-container: light-dark(#252a34, #e1e4ea);
+  --mat-sys-surface: light-dark(#ffffff, #15181f);
+  --mat-sys-background: light-dark(#f7f8fa, #0e1015);
+  --mat-sys-on-surface: light-dark(#171a21, #e6e8ee);
+  --mat-sys-on-surface-variant: light-dark(#565d6b, #9ea6b5);
+  --mat-sys-surface-container-lowest: light-dark(#ffffff, #101217);
+  --mat-sys-surface-container-low: light-dark(#f7f8fa, #15181f);
+  --mat-sys-surface-container: light-dark(#f2f3f6, #1b1f27);
+  --mat-sys-surface-container-high: light-dark(#ebedf1, #222731);
+  --mat-sys-surface-container-highest: light-dark(#e3e6eb, #2b313c);
+  --mat-sys-outline: light-dark(#80879a, #6b7385);
+  --mat-sys-outline-variant: light-dark(#e2e5ea, #292e39);
+  --mat-sys-tertiary-container: light-dark(#f1e8fd, #352a55);
+  --mat-sys-on-tertiary-container: light-dark(#5b21b6, #ede9fe);
+  --mat-table-row-item-outline-color: var(--mat-sys-outline-variant);
+
+  // ----- Shape -----
+  --mat-sys-corner-extra-small: 6px;
+  --mat-sys-corner-small: 6px;
+  --mat-sys-corner-medium: 8px;
+  --mat-sys-corner-large: 10px;
+  --mat-sys-corner-extra-large: 12px;
+  --mat-button-text-container-shape: 6px;
+  --mat-button-filled-container-shape: 6px;
+  --mat-button-outlined-container-shape: 6px;
+  --mat-card-outlined-container-shape: 8px;
 
   // The navigation drawer sits flush against the page edge, so no rounded corners.
   @include mat.sidenav-overrides(
@@ -28,23 +65,43 @@ html {
   );
 
   // ----- Brand tokens (used on top of the Material ones) -----
-  --tf-gradient: linear-gradient(
-    135deg,
-    var(--mat-sys-primary) 0%,
-    color-mix(in srgb, var(--mat-sys-primary) 55%, var(--mat-sys-tertiary)) 100%
-  );
-  --tf-gradient-soft: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--mat-sys-primary-container) 80%, transparent),
-    color-mix(in srgb, var(--mat-sys-tertiary-container) 80%, transparent)
-  );
-  --tf-radius: 16px;
-  --tf-shadow-1: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.08);
-  --tf-shadow-2: 0 4px 12px rgb(0 0 0 / 0.08), 0 2px 4px rgb(0 0 0 / 0.06);
-  --tf-shadow-3: 0 12px 32px rgb(0 0 0 / 0.12), 0 4px 8px rgb(0 0 0 / 0.06);
+  --tf-radius: 8px;
   --tf-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --tf-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --tf-duration: 320ms;
+  --tf-duration: 200ms;
+
+  // Ticket status and priority: only used for icons, dots and bars, next to a text label.
+  --tf-blue: light-dark(#2563eb, #60a5fa);
+  --tf-amber: light-dark(#b45309, #fbbf24);
+  --tf-violet: light-dark(#7c3aed, #c4b5fd);
+  --tf-green: light-dark(#15803d, #4ade80);
+  --tf-gray: light-dark(#6b7280, #9ca3af);
+  --tf-orange: light-dark(#c2410c, #fb923c);
+  --tf-red: light-dark(#dc2626, #f87171);
+}
+
+// The tone of anything that stands for a status or a priority.
+[data-status='Open'],
+[data-priority='Medium'] {
+  --tf-tone: var(--tf-blue);
+}
+[data-status='InProgress'] {
+  --tf-tone: var(--tf-amber);
+}
+[data-status='OnHold'] {
+  --tf-tone: var(--tf-violet);
+}
+[data-status='Resolved'] {
+  --tf-tone: var(--tf-green);
+}
+[data-status='Closed'],
+[data-priority='Low'] {
+  --tf-tone: var(--tf-gray);
+}
+[data-priority='High'] {
+  --tf-tone: var(--tf-orange);
+}
+[data-priority='Critical'] {
+  --tf-tone: var(--tf-red);
 }
 
 html,
@@ -54,8 +111,9 @@ body {
 
 body {
   margin: 0;
-  font-family: Roboto, 'Helvetica Neue', sans-serif;
-  background: var(--mat-sys-surface-container-lowest);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+  background: var(--mat-sys-background);
   color: var(--mat-sys-on-surface);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -73,31 +131,70 @@ body {
   outline-offset: 2px;
 }
 
-// Cards: softer corners and a subtle shadow everywhere.
-.mat-mdc-card {
-  --mat-card-outlined-container-shape: var(--tf-radius);
-  --mat-card-elevated-container-shape: var(--tf-radius);
-}
-
 // ============================================================================================
 // Layout utilities
 // ============================================================================================
 .page {
-  padding: 24px;
-  max-width: 1200px;
+  padding: 20px 24px 32px;
+  max-width: 1400px;
   margin: 0 auto;
   box-sizing: border-box;
 
   @media (max-width: 599px) {
-    padding: 16px;
+    padding: 16px 12px;
   }
 }
 
 .page-title {
-  font: var(--mat-sys-headline-small);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font: var(--mat-sys-title-large);
+  font-weight: 600;
+  letter-spacing: -0.015em;
   margin: 0 0 16px;
+}
+
+// ----- Data tables (tickets and administration) -----
+.table-wrapper {
+  overflow-x: auto;
+
+  table {
+    width: 100%;
+    --mat-table-header-container-height: 36px;
+    --mat-table-row-item-container-height: 44px;
+    --mat-table-header-headline-size: 12px;
+    --mat-table-header-headline-weight: 600;
+    --mat-table-header-headline-color: var(--mat-sys-on-surface-variant);
+    --mat-table-row-item-label-text-size: 13px;
+    --mat-table-background-color: transparent;
+  }
+
+  th.mat-mdc-header-cell {
+    background: var(--mat-sys-surface-container-low);
+    white-space: nowrap;
+  }
+
+  td.mat-column-requester,
+  td.mat-column-assignee,
+  td.mat-column-createdAt {
+    white-space: nowrap;
+  }
+
+  th.mat-mdc-header-cell,
+  td.mat-mdc-cell {
+    padding: 0 12px;
+  }
+
+  tr.mat-mdc-row {
+    transition: background-color 120ms ease;
+
+    &:hover {
+      background: var(--mat-sys-surface-container);
+    }
+  }
+}
+
+mat-paginator {
+  --mat-paginator-container-background-color: transparent;
+  border-top: 1px solid var(--mat-sys-outline-variant);
 }
 
 .full-width {
@@ -121,14 +218,6 @@ body {
   border: 0;
 }
 
-// Text filled with the brand gradient (headings, numbers).
-.gradient-text {
-  background: var(--tf-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 // ============================================================================================
 // Motion
 // Small, purposeful animations: elements enter with a short fade/slide, lists cascade with a
@@ -143,7 +232,7 @@ body {
 @keyframes tf-fade-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(4px);
   }
 }
 
@@ -166,16 +255,6 @@ body {
   }
 }
 
-@keyframes tf-float {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(24px, -18px) scale(1.06);
-  }
-}
-
 .animate-in {
   animation: tf-fade-up var(--tf-duration) var(--tf-ease-out) both;
 }
@@ -191,20 +270,7 @@ body {
 // Cascade: each item waits a little longer (capped so long lists do not feel slow).
 .stagger {
   animation: tf-fade-up var(--tf-duration) var(--tf-ease-out) both;
-  animation-delay: calc(min(var(--i, 0), 12) * 40ms);
-}
-
-// Lift on hover for clickable surfaces.
-.hover-lift {
-  transition:
-    transform 200ms var(--tf-ease-out),
-    box-shadow 200ms var(--tf-ease-out),
-    border-color 200ms ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--tf-shadow-2);
-  }
+  animation-delay: calc(min(var(--i, 0), 10) * 20ms);
 }
 
 // ----- Page transitions (View Transitions API, enabled in app.config.ts) -----
