@@ -18,11 +18,11 @@ import { CountUp } from '../../shared/count-up.directive';
 
 type ChartKey = keyof ReturnType<typeof toCharts>;
 
-const CHART_CARDS: { key: ChartKey; title: string; icon: string; labelHeader: string }[] = [
-  { key: 'status', title: 'By status', icon: 'donut_large', labelHeader: 'Status' },
-  { key: 'priority', title: 'By priority', icon: 'priority_high', labelHeader: 'Priority' },
-  { key: 'branch', title: 'By branch', icon: 'store', labelHeader: 'Branch' },
-  { key: 'category', title: 'By category', icon: 'category', labelHeader: 'Category' },
+const CHART_CARDS: { key: ChartKey; title: string; labelHeader: string }[] = [
+  { key: 'status', title: 'By status', labelHeader: 'Status' },
+  { key: 'priority', title: 'By priority', labelHeader: 'Priority' },
+  { key: 'branch', title: 'By branch', labelHeader: 'Branch' },
+  { key: 'category', title: 'By category', labelHeader: 'Category' },
 ];
 
 /** "Good morning" before noon, "Good afternoon" until 6 pm, then "Good evening". */
@@ -51,11 +51,13 @@ export function toCharts(summary: DashboardSummary) {
       label: STATUS_LABELS[s.status],
       value: s.count,
       queryParams: { status: s.status },
+      status: s.status,
     })),
     priority: [...summary.byPriority].reverse().map<BarItem>((p) => ({
       label: PRIORITY_LABELS[p.priority],
       value: p.count,
       queryParams: { priority: p.priority },
+      priority: p.priority,
     })),
     branch: summary.byBranch.map<BarItem>((b) => ({
       label: b.name,

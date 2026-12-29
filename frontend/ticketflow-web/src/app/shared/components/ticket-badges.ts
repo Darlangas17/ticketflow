@@ -2,10 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { MatIconModule } from '@angular/material/icon';
 
 import { TicketPriority, TicketStatus } from '../../core/models/ticket.models';
-import { PRIORITY_LABELS, STATUS_ICONS, STATUS_LABELS } from '../ticket-labels';
+import { PRIORITY_ICONS, PRIORITY_LABELS, STATUS_ICONS, STATUS_LABELS } from '../ticket-labels';
 
-// Badges always show text (and an icon for status), so the meaning never depends on color alone
-// (WCAG 1.4.1). Colors are pairs of Material system tokens with sufficient contrast.
+// Badges always show an icon and text, so the meaning never depends on color alone (WCAG 1.4.1).
 
 @Component({
   selector: 'app-status-badge',
@@ -26,11 +25,17 @@ export class StatusBadge {
 
 @Component({
   selector: 'app-priority-badge',
-  template: `<span class="badge" [attr.data-priority]="priority()">{{ label() }}</span>`,
+  imports: [MatIconModule],
+  template: `
+    <span class="badge" [attr.data-priority]="priority()">
+      <mat-icon aria-hidden="true">{{ icon() }}</mat-icon>{{ label() }}
+    </span>
+  `,
   styleUrl: './ticket-badges.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PriorityBadge {
   readonly priority = input.required<TicketPriority>();
   protected readonly label = computed(() => PRIORITY_LABELS[this.priority()]);
+  protected readonly icon = computed(() => PRIORITY_ICONS[this.priority()]);
 }

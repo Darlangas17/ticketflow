@@ -7,7 +7,7 @@
     </button>
   </header>
 
-  <mat-card appearance="outlined" class="filters animate-in">
+  <div class="filters animate-in">
     <div class="filter-grid" role="search" aria-label="Filter users">
       <mat-form-field class="search" subscriptSizing="dynamic">
         <mat-label>Search</mat-label>
@@ -32,7 +32,7 @@
         </mat-select>
       </mat-form-field>
     </div>
-  </mat-card>
+  </div>
 
   <mat-card appearance="outlined" class="results animate-in">
     @if (users.loading() && users.hasData()) {

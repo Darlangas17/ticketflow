@@ -19,7 +19,8 @@
 
   .page-title {
     margin: 0 0 8px;
-    font: var(--mat-sys-headline-medium);
+    font-size: 22px;
+    line-height: 28px;
     font-weight: 600;
     overflow-wrap: anywhere;
   }
@@ -44,8 +45,8 @@
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
   align-items: start;
 
   @media (max-width: 959.98px) {
@@ -70,7 +71,25 @@
 
 .card-heading {
   margin: 0;
-  font: var(--mat-sys-title-medium);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+// The left column reads like a document; boxes are kept for the properties panel.
+.main mat-card {
+  border: 0;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 0;
+  background: transparent;
+
+  mat-card-header,
+  mat-card-content {
+    padding-inline: 0;
+  }
+}
+
+.side {
+  gap: 12px;
 }
 
 mat-card-content {
@@ -108,12 +127,12 @@ mat-card-content {
     .comment-content {
       background: var(--mat-sys-primary-container);
       color: var(--mat-sys-on-primary-container);
-      border-top-right-radius: 4px;
-      border-top-left-radius: 16px;
+      border-top-right-radius: 2px;
+      border-top-left-radius: var(--tf-radius);
     }
 
     .comment-avatar {
-      background: var(--tf-gradient);
+      background: var(--mat-sys-primary);
       color: var(--mat-sys-on-primary);
     }
   }
@@ -123,20 +142,21 @@ mat-card-content {
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: var(--mat-sys-secondary-container);
   color: var(--mat-sys-on-secondary-container);
-  font: var(--mat-sys-label-large);
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .comment-content {
   flex: 1;
   min-width: 0;
   padding: 10px 14px;
-  border-radius: 16px;
-  border-top-left-radius: 4px;
+  border-radius: var(--tf-radius);
+  border-top-left-radius: 2px;
   background: var(--mat-sys-surface-container);
 }
 
@@ -168,12 +188,18 @@ mat-card-content {
 
   dt {
     color: var(--mat-sys-on-surface-variant);
-    font: var(--mat-sys-body-medium);
+    font:
+      400 13px/20px Inter,
+      system-ui,
+      sans-serif;
   }
 
   dd {
     margin: 0;
-    font: var(--mat-sys-body-medium);
+    font:
+      400 13px/20px Inter,
+      system-ui,
+      sans-serif;
     overflow-wrap: anywhere;
   }
 }
@@ -204,7 +230,10 @@ mat-card-content {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    font: var(--mat-sys-body-medium);
+    font:
+      400 13px/20px Inter,
+      system-ui,
+      sans-serif;
 
     &::before {
       content: '';

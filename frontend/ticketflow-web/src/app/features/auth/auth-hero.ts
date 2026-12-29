@@ -10,9 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
       <span class="logo" aria-hidden="true"><mat-icon>support_agent</mat-icon></span>
       TicketFlow
     </div>
-    <h2 class="hero-title">
-      IT support that <span class="gradient-text">keeps every branch running.</span>
-    </h2>
+    <h2 class="hero-title">IT support that keeps every branch running.</h2>
     <p class="hero-lead">
       Report a problem in seconds, follow it until it is fixed, and give your IT team one place to
       prioritize, assign and resolve tickets.

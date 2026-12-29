@@ -3,11 +3,16 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Params, RouterLink } from '@angular/router';
 
+import { TicketPriority, TicketStatus } from '../../core/models/ticket.models';
+
 export interface BarItem {
   label: string;
   value: number;
   /** Query params for /tickets, so a bar opens the matching tickets. */
   queryParams?: Params;
+  /** Colors the bar when it stands for a ticket status or priority. */
+  status?: TicketStatus;
+  priority?: TicketPriority;
 }
 
 /**
@@ -35,6 +40,8 @@ export interface BarItem {
       <tbody>
         @for (row of rows(); track row.label; let i = $index) {
           <tr
+            [attr.data-status]="row.status"
+            [attr.data-priority]="row.priority"
             [matTooltip]="
               row.value + ' ' + unit(row.value) + ' · ' + (row.share | percent: '1.0-1')
             "

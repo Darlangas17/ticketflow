@@ -57,3 +57,11 @@ export const STATUS_ICONS: Record<TicketStatus, string> = {
   Resolved: 'check_circle',
   Closed: 'lock',
 };
+
+/** Material icon for each priority; the arrow direction shows the level without color. */
+export const PRIORITY_ICONS: Record<TicketPriority, string> = {
+  Low: 'keyboard_arrow_down',
+  Medium: 'drag_handle',
+  High: 'keyboard_arrow_up',
+  Critical: 'keyboard_double_arrow_up',
+};

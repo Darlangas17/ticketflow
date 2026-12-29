@@ -1,15 +1,10 @@
 <section class="page">
-  <header class="hero animate-in">
-    <div class="hero-text">
-      <p class="eyebrow">{{ greeting() }}</p>
-      <h1 class="page-title">
-        @if (firstName(); as name) {
-          Welcome back, <span class="gradient-text">{{ name }}</span>
-        } @else {
-          Dashboard
-        }
-      </h1>
-      <p class="scope">{{ scope() }}</p>
+  <header class="header animate-in">
+    <div>
+      <h1 class="page-title">Dashboard</h1>
+      <p class="scope">
+        {{ greeting() }}{{ firstName() ? ', ' + firstName() : '' }}. {{ scope() }}
+      </p>
     </div>
     <div class="header-actions">
       <button
@@ -40,36 +35,24 @@
     <ul class="kpis" aria-label="Key figures">
       <li class="kpi stagger" style="--i: 0">
         <a routerLink="/tickets" class="kpi-link">
-          <span class="kpi-icon" data-tone="primary" aria-hidden="true">
-            <mat-icon>confirmation_number</mat-icon>
-          </span>
           <span class="kpi-label">Total tickets</span>
           <span class="kpi-value" [appCountUp]="s.totalTickets"></span>
           <span class="kpi-hint">View all tickets</span>
         </a>
       </li>
       <li class="kpi stagger" style="--i: 1">
-        <span class="kpi-icon" data-tone="secondary" aria-hidden="true">
-          <mat-icon>pending_actions</mat-icon>
-        </span>
         <span class="kpi-label">Active</span>
         <span class="kpi-value" [appCountUp]="s.activeTickets"></span>
         <span class="kpi-hint">Not yet resolved or closed</span>
       </li>
       <li class="kpi stagger" style="--i: 2" [class.attention]="s.unassignedTickets > 0">
         <a routerLink="/tickets" [queryParams]="{ unassigned: true }" class="kpi-link">
-          <span class="kpi-icon" data-tone="tertiary" aria-hidden="true">
-            <mat-icon>person_search</mat-icon>
-          </span>
           <span class="kpi-label">Unassigned</span>
           <span class="kpi-value" [appCountUp]="s.unassignedTickets"></span>
           <span class="kpi-hint">Waiting for a technician</span>
         </a>
       </li>
       <li class="kpi stagger" style="--i: 3">
-        <span class="kpi-icon" data-tone="success" aria-hidden="true">
-          <mat-icon>timer</mat-icon>
-        </span>
         <span class="kpi-label">Average resolution time</span>
         <span class="kpi-value">{{ averageResolution() }}</span>
         <span class="kpi-hint">Over {{ s.resolvedTickets | number }} resolved tickets</span>
@@ -92,7 +75,6 @@
               <mat-card-header>
                 <mat-card-title>
                   <h2 class="chart-title">
-                    <mat-icon aria-hidden="true">{{ chart.icon }}</mat-icon>
                     {{ chart.title }}
                   </h2>
                 </mat-card-title>

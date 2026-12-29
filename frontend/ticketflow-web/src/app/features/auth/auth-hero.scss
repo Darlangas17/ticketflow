@@ -1,84 +1,40 @@
-// Hero panel of the sign-in and register pages (component host = the panel).
+// Hero panel of the sign-in and register pages (component host = the panel). Always dark.
 
 :host {
-  display: block;
-  max-width: 560px;
-  justify-self: end;
-  animation: tf-fade-up 600ms var(--tf-ease-out) both;
+  color-scheme: dark;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px clamp(32px, 6vw, 96px);
+  background: #101218;
+  color: var(--mat-sys-on-surface);
 
   @media (max-width: 959.98px) {
     display: none;
   }
 }
 
+:host > * {
+  max-width: 480px;
+}
+
 .brand {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 28px;
-  font: var(--mat-sys-title-large);
+  gap: 10px;
+  margin-bottom: 40px;
+  font-size: 16px;
   font-weight: 600;
 }
 
 .logo {
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: var(--tf-gradient);
-  color: var(--mat-sys-on-primary);
-  box-shadow: var(--tf-shadow-2);
-}
-
-.hero-title {
-  margin: 0 0 16px;
-  font: var(--mat-sys-display-small);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-.hero-lead {
-  margin: 0 0 28px;
-  font: var(--mat-sys-body-large);
-  color: var(--mat-sys-on-surface-variant);
-}
-
-.features {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 14px;
-
-  li {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    font: var(--mat-sys-body-medium);
-  }
-
-  strong {
-    display: block;
-    font: var(--mat-sys-title-small);
-  }
-
-  span {
-    color: var(--mat-sys-on-surface-variant);
-  }
-}
-
-.feature-icon {
-  display: inline-grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--mat-sys-surface) 70%, transparent);
-  border: 1px solid var(--mat-sys-outline-variant);
-  color: var(--mat-sys-primary);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: #fff;
 
   mat-icon {
     font-size: 20px;
@@ -87,9 +43,51 @@
   }
 }
 
-.gradient-text {
-  background: var(--tf-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.hero-title {
+  margin: 0 0 12px;
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.hero-lead {
+  margin: 0 0 32px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--mat-sys-outline-variant);
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  strong {
+    display: block;
+    color: var(--mat-sys-on-surface);
+    font-weight: 600;
+  }
+
+  span {
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.feature-icon mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--mat-sys-primary);
 }

@@ -129,9 +129,9 @@
               <mat-card-title><h2 class="card-heading">Actions</h2></mat-card-title>
             </mat-card-header>
             <mat-card-content class="actions">
-              @for (status of transitions(); track status) {
+              @for (status of transitions(); track status; let first = $first) {
                 <button
-                  mat-flat-button
+                  [matButton]="first ? 'filled' : 'outlined'"
                   type="button"
                   [disabled]="acting()"
                   (click)="changeStatus(status)"
